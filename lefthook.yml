@@ -1,0 +1,37 @@
+# Lefthook configuration for bewear-clothing project
+# Uses npm, ultracite (biome), and conventional commits
+
+# Validate commit messages follow conventional commits format
+commit-msg:
+  jobs:
+    - name: conventional commits check
+      run: |
+        # Check if commit message follows conventional commits format
+        commit_regex='^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .{1,50}'
+        commit_msg=$(head -n1 {1})
+        if ! echo "$commit_msg" | grep -qE "$commit_regex"; then
+          echo "❌ Commit message must follow conventional commits format:"
+          echo "   <type>[optional scope]: <description>"
+          echo ""
+          echo "Examples:"
+          echo "   feat: add new user authentication"
+          echo "   fix(auth): resolve login validation issue"
+          echo "   docs: update API documentation"
+          echo ""
+          echo "Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert"
+          exit 1
+        fi
+
+# Run linting and formatting on staged files before commit
+pre-commit:
+  parallel: true
+  jobs:
+    - name: lint-staged
+      run: npx lint-staged
+      stage_fixed: true
+
+# Build the project before pushing to ensure it compiles
+pre-push:
+  jobs:
+    - name: build project
+      run: npm run build
