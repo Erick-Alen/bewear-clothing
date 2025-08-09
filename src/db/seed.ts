@@ -3,7 +3,7 @@
 import crypto from 'node:crypto';
 
 import { db } from '.';
-import { categoryTable, productTable, productVariantTable } from './schema';
+import { schema } from './schema';
 
 const productImages = {
   Mochila: {
@@ -544,9 +544,9 @@ async function main() {
   try {
     // Limpar dados existentes
     console.log('🧹 Limpando dados existentes...');
-    await db.delete(productVariantTable);
-    await db.delete(productTable);
-    await db.delete(categoryTable);
+    await db.delete(schema.productVariantTable);
+    await db.delete(schema.productTable);
+    await db.delete(schema.categoryTable);
     console.log('✅ Dados limpos com sucesso!');
 
     // Inserir categorias primeiro
@@ -559,7 +559,7 @@ async function main() {
 
       console.log(`  📁 Criando categoria: ${categoryData.name}`);
 
-      await db.insert(categoryTable).values({
+      await db.insert(schema.categoryTable).values({
         id: categoryId,
         name: categoryData.name,
         slug: categorySlug,
@@ -582,7 +582,7 @@ async function main() {
 
       console.log(`📦 Criando produto: ${productData.name}`);
 
-      await db.insert(productTable).values({
+      await db.insert(schema.productTable).values({
         id: productId,
         name: productData.name,
         slug: productSlug,
@@ -601,7 +601,7 @@ async function main() {
 
         console.log(`  🎨 Criando variante: ${variantData.color}`);
 
-        await db.insert(productVariantTable).values({
+        await db.insert(schema.productVariantTable).values({
           id: variantId,
           name: variantData.color,
           productId,
