@@ -1,6 +1,9 @@
-import { categoryTable } from './categories';
-import { productVariantTable } from './product-variant';
-import { productTable } from './products';
+import { categoryRelations, categoryTable } from './categories';
+import {
+  productVariantRelations,
+  productVariantTable,
+} from './product-variant';
+import { productRelations, productTable } from './products';
 import {
   accountTable,
   sessionTable,
@@ -13,7 +16,10 @@ export const schema = {
   sessionTable,
   accountTable,
   productTable,
+  productRelations,
   categoryTable,
+  categoryRelations,
   productVariantTable,
+  productVariantRelations,
   verificationTable,
 };
