@@ -1,6 +1,6 @@
 import { categoryTable } from './categories';
+import { productVariantTable } from './product-variant';
 import { productTable } from './products';
-import { productVariantTable } from './productVariant';
 import { userTable } from './users';
 
 export const schema = {
