@@ -4,9 +4,12 @@ import { db } from '@/db'; // your drizzle instance
 import { schema } from '@/db/schema';
 
 export const auth = betterAuth({
+  emailAndPassword: {
+    enabled: true,
+  },
   database: drizzleAdapter(db, {
     provider: 'pg', // or "mysql", "sqlite"
-    schema: { schema },
+    schema,
   }),
   user: {
     modelName: 'userTable',
@@ -17,7 +20,7 @@ export const auth = betterAuth({
   account: {
     modelName: 'accountTable',
   },
-  emailAndPassword: {
-    enabled: true,
+  verification: {
+    modelName: 'verificationTable',
   },
 });
