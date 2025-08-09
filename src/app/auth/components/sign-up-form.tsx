@@ -8,6 +8,14 @@ import { toast } from 'sonner';
 import z from 'zod';
 import { Button } from '@/components/ui/button';
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
   Form,
   FormControl,
   FormDescription,
@@ -81,73 +89,93 @@ const SignUpForm = () => {
     console.log(values);
   }
   return (
-    <Form {...form}>
-      <form className='space-y-8' onSubmit={form.handleSubmit(onSubmit)}>
-        <fieldset className='space-y-8' disabled={isLoading}>
-          <FormField
-            control={form.control}
-            name='name'
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Nome</FormLabel>
-                <FormControl>
-                  <Input placeholder='John Doe' {...field} />
-                </FormControl>
-                <FormDescription>Digite seu nome.</FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name='email'
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Email</FormLabel>
-                <FormControl>
-                  <Input placeholder='you@example.com' {...field} />
-                </FormControl>
-                <FormDescription>
-                  Este é o seu endereço de email.
-                </FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name='password'
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Password</FormLabel>
-                <FormControl>
-                  <Input placeholder='••••••••' type='password' {...field} />
-                </FormControl>
-                <FormDescription>Esta é a sua senha de conta.</FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name='confirmPassword'
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Confirme sua senha</FormLabel>
-                <FormControl>
-                  <Input placeholder='••••••••' type='password' {...field} />
-                </FormControl>
-                <FormDescription>Confirme sua senha.</FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <Button disabled={isLoading} type='submit'>
-            {isLoading ? 'Criando conta...' : 'Criar conta'}
-          </Button>
-        </fieldset>
-      </form>
-    </Form>
+    <Card className='w-full'>
+      <CardHeader>
+        <CardTitle>Entrar</CardTitle>
+        <CardDescription>Faça login para continuar.</CardDescription>
+      </CardHeader>
+      <Form {...form}>
+        <form className='space-y-8' onSubmit={form.handleSubmit(onSubmit)}>
+          <fieldset className='space-y-8' disabled={isLoading}>
+            <CardContent className='grid gap-6'>
+              <FormField
+                control={form.control}
+                name='name'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Nome</FormLabel>
+                    <FormControl>
+                      <Input placeholder='John Doe' {...field} />
+                    </FormControl>
+                    <FormDescription>Digite seu nome.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='email'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input placeholder='you@example.com' {...field} />
+                    </FormControl>
+                    <FormDescription>
+                      Este é o seu endereço de email.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='password'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Password</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder='••••••••'
+                        type='password'
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      Esta é a sua senha de conta.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='confirmPassword'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Confirme sua senha</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder='••••••••'
+                        type='password'
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormDescription>Confirme sua senha.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+            <CardFooter className='flex flex-col gap-2'>
+              <Button disabled={isLoading} type='submit'>
+                {isLoading ? 'Criando conta...' : 'Criar conta'}
+              </Button>
+            </CardFooter>
+          </fieldset>
+        </form>
+      </Form>
+    </Card>
   );
 };
 
