@@ -6,13 +6,13 @@ import { categoryTable } from '@/db/schema/categories';
 import { productTable } from '@/db/schema/products';
 
 interface CategoryPageProps {
-  params: Promise<{ category: string }>;
+  params: Promise<{ slug: string }>;
 }
 
 const CategoryPage = async ({ params }: CategoryPageProps) => {
-  const { category } = await params;
+  const { slug } = await params;
   const selectedCategory = await db.query.categoryTable.findFirst({
-    where: eq(categoryTable.slug, category),
+    where: eq(categoryTable.slug, slug),
   });
   if (!selectedCategory) {
     return notFound();

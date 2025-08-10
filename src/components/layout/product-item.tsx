@@ -18,7 +18,10 @@ export const ProductItem = ({
 }: ProductItemProps) => {
   const firstVariant = product.variants?.[0];
   return (
-    <Link className='flex flex-col gap-4' href={`/product/${product.id}`}>
+    <Link
+      className='flex flex-col gap-4'
+      href={`/product-variant/${firstVariant.slug}`}
+    >
       <Image
         alt={firstVariant.name}
         className='h-auto w-full rounded-3xl'

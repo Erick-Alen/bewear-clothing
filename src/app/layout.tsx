@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Toaster } from '@/components/ui/sonner';
 
@@ -32,6 +33,7 @@ export default function RootLayout({
         <Header />
 
         {children}
+        <Footer />
         <Toaster />
       </body>
     </html>
