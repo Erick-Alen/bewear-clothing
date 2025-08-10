@@ -19,7 +19,7 @@ export const Header = () => {
   return (
     <header className='flex items-center justify-between p-5'>
       <Link href='/'>
-        <Image alt='BEWEAR' height={26.14} src='logo.svg' width={100} />
+        <Image alt='BEWEAR' height={26.14} src='/logo.svg' width={100} />
       </Link>
 
       <div className='flex items-center'>
@@ -57,6 +57,7 @@ export const Header = () => {
                   <Button
                     onClick={() => authClient.signOut()}
                     size='icon'
+                    type='button'
                     variant='outline'
                   >
                     <LogOutIcon />

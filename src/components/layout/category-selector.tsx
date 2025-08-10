@@ -1,3 +1,4 @@
+import { Link } from 'lucide-react';
 import type { categoryTable } from '@/db/schema/categories';
 import { Button } from '../ui/button';
 
@@ -15,7 +16,7 @@ const CategorySelector = ({ categories }: CategorySelectorProps) => {
             key={category.id}
             variant='ghost'
           >
-            {category.name}
+            <Link href={`/category/${category.slug}`}>{category.name}</Link>
           </Button>
         ))}
       </div>
