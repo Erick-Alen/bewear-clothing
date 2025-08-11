@@ -1,3 +1,4 @@
+import { cartItemTable, cartTable } from './cart';
 import { categoryRelations, categoryTable } from './categories';
 import {
   productVariantRelations,
@@ -22,4 +23,6 @@ export const schema = {
   productVariantTable,
   productVariantRelations,
   verificationTable,
+  cartTable,
+  cartItemTable,
 };
