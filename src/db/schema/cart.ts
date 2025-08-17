@@ -4,6 +4,7 @@ import { productVariantTable } from './product-variant';
 import { shippingAddressTable } from './shipping';
 import { userTable } from './users';
 
+// Define all tables first
 export const cartTable = pgTable('cart', {
   id: uuid().primaryKey().defaultRandom(),
   userId: text('user_id')
@@ -16,18 +17,6 @@ export const cartTable = pgTable('cart', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
 });
 
-export const cartRelations = relations(cartTable, ({ one, many }) => ({
-  user: one(userTable, {
-    fields: [cartTable.userId],
-    references: [userTable.id],
-  }),
-  shippingAddress: one(shippingAddressTable, {
-    fields: [cartTable.shippingAddressId],
-    references: [shippingAddressTable.id],
-  }),
-  items: many(cartItemTable),
-}));
-
 export const cartItemTable = pgTable('cart_item', {
   id: uuid().primaryKey().defaultRandom(),
   cartId: uuid('cart_id')
@@ -39,6 +28,19 @@ export const cartItemTable = pgTable('cart_item', {
   quantity: integer('quantity').notNull().default(1),
   createdAt: timestamp('created_at').notNull().defaultNow(),
 });
+
+// Define all relations after tables
+export const cartRelations = relations(cartTable, ({ one, many }) => ({
+  user: one(userTable, {
+    fields: [cartTable.userId],
+    references: [userTable.id],
+  }),
+  shippingAddress: one(shippingAddressTable, {
+    fields: [cartTable.shippingAddressId],
+    references: [shippingAddressTable.id],
+  }),
+  items: many(cartItemTable),
+}));
 
 export const cartItemRelations = relations(cartItemTable, ({ one }) => ({
   cart: one(cartTable, {

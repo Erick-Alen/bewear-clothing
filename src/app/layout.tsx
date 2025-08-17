@@ -4,6 +4,7 @@ import './globals.css';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Toaster } from '@/components/ui/sonner';
+import { ReactQueryProvider } from '@/providers/react-query';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -30,11 +31,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Header />
-
-        {children}
-        <Footer />
-        <Toaster />
+        <ReactQueryProvider>
+          <Header />
+          {children}
+          <Footer />
+          <Toaster />
+        </ReactQueryProvider>
       </body>
     </html>
   );

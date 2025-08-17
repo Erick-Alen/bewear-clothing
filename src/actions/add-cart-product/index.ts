@@ -1,4 +1,4 @@
-/** biome-ignore-all lint/nursery/noShadow: <explanation> */
+/** biome-ignore-all lint/nursery/noShadow: js references find the right variables */
 'use server';
 
 import { eq } from 'drizzle-orm';

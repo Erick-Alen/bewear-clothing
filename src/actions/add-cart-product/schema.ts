@@ -1,7 +1,7 @@
-import { z } from 'better-auth';
+import z from 'zod';
 
 export const addCartProductSchema = z.object({
-  productVariantId: z.string().uuid(),
+  productVariantId: z.uuid(),
   quantity: z.number().min(1).default(1),
 });
 export type AddProductToCartSchema = z.infer<typeof addCartProductSchema>;
